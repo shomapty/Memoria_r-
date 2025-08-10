@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.layout.Background?>
+<?import javafx.scene.layout.BackgroundFill?>
+<?import javafx.scene.paint.Color?>
+
+<VBox alignment="CENTER" prefHeight="400.0" prefWidth="350.0" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.LoginController">
+   <background>
+      <Background>
+         <fills>
+            <BackgroundFill>
+               <fill>
+                  <!-- Soft nude gradient -->
+                  <LinearGradient startX="0.0" startY="0.0" endX="1.0" endY="1.0">
+                     <stops>
+                        <Stop color="#FFF5EE" offset="0.0"/>  <!-- Creamy white -->
+                        <Stop color="#F5E6E1" offset="0.5"/>  <!-- Blush nude -->
+                        <Stop color="#E8D5C5" offset="1.0"/>  <!-- Warm beige -->
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </BackgroundFill>
+         </fills>
+      </Background>
+   </background>
+   <children>
+      <Label text="Memoria" textFill="#6D5D57">  <!-- Muted taupe -->
+         <font>
+            <Font name="System Bold" size="36.0" />
+         </font>
+      </Label>
+      <Label text="Personal Journal Application" textFill="#8B7D7B">  <!-- Soft gray-brown -->
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+      <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: rgba(255, 250, 245, 0.85); -fx-background-radius: 15; -fx-padding: 25; -fx-border-color: #D3C1C1; -fx-border-radius: 15; -fx-border-width: 1;">
+         <children>
+            <Label text="Email:" textFill="#6D5D57" />
+            <TextField fx:id="emailField" prefWidth="250.0" promptText="Enter your email" style="-fx-background-radius: 8; -fx-background-color: #FFFFFF; -fx-border-color: #D3C1C1; -fx-border-radius: 8; -fx-prompt-text-fill: #A89F94;" />
+            <Label text="Password:" textFill="#6D5D57" />
+            <PasswordField fx:id="passwordField" prefWidth="250.0" promptText="Enter your password" style="-fx-background-radius: 8; -fx-background-color: #FFFFFF; -fx-border-color: #D3C1C1; -fx-border-radius: 8; -fx-prompt-text-fill: #A89F94;" />
+            <Button mnemonicParsing="false" onAction="#handleLogin" prefWidth="250.0" style="-fx-background-color: #D4B8B8; -fx-text-fill: #5E4E4A; -fx-background-radius: 8; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 1);" text="Log In">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+            <Button mnemonicParsing="false" onAction="#handleSignUp" prefWidth="250.0" style="-fx-background-color: #C3D4CD; -fx-text-fill: #5E4E4A; -fx-background-radius: 8; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 1);" text="Sign Up">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+   </padding>
+</VBox>

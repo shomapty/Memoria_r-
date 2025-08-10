@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SearchController">
+   <children>
+      <!-- Replaced 'Header' plain text with Label -->
+      <Label text="Header" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <Label text="Search Memories">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBack" text="Back to Dashboard" />
+         </children>
+      </HBox>
+      
+      <Separator />
+      
+      <!-- Replaced 'Search Controls' plain text with Label -->
+      <Label text="Search Controls" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+
+      <VBox spacing="15.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <TextField fx:id="searchField" promptText="Enter search term..." prefWidth="400.0" />
+                  <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearch" text="Search" style="-fx-background-color: #2196F3; -fx-text-fill: white;">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+            
+            <HBox spacing="20.0">
+               <children>
+                  <Label text="Search in:">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <CheckBox fx:id="searchTitleCheckBox" text="Title" />
+                  <CheckBox fx:id="searchContentCheckBox" text="Content" />
+                  <CheckBox fx:id="searchTagsCheckBox" text="Tags" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      
+      <!-- Replaced 'Results' plain text with Label -->
+      <Label text="Results" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+
+      <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label fx:id="resultsLabel" text="Enter a search term to begin">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+            
+            <ListView fx:id="searchResultsListView" VBox.vgrow="ALWAYS" />
+            
+            <Label text="Double-click a result to edit the entry" style="-fx-text-fill: gray; -fx-font-size: 12px;" />
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>

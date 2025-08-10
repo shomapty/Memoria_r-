@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.SignupController">
+   <children>
+      <VBox alignment="CENTER" spacing="10.0">
+         <children>
+            <Label text="Create Account">
+               <font>
+                  <Font name="System Bold" size="28.0" />
+               </font>
+            </Label>
+            <Label text="Join Memoria to start recording your memories">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+      
+      <VBox spacing="15.0">
+         <children>
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Username:" />
+                  <TextField fx:id="usernameField" promptText="Choose a username" />
+               </children>
+            </VBox>
+            
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Email:" />
+                  <TextField fx:id="emailField" promptText="Enter your email address" />
+               </children>
+            </VBox>
+            
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Password:" />
+                  <PasswordField fx:id="passwordField" promptText="Create a password (min 6 characters)" />
+               </children>
+            </VBox>
+            
+            <VBox spacing="5.0">
+               <children>
+                  <Label text="Confirm Password:" />
+                  <PasswordField fx:id="confirmPasswordField" promptText="Confirm your password" />
+               </children>
+            </VBox>
+            
+            <Label fx:id="errorLabel" style="-fx-text-fill: red;" />
+            <Label fx:id="successLabel" style="-fx-text-fill: green;" />
+            
+            <Button fx:id="signupButton" mnemonicParsing="false" onAction="#handleSignup" prefWidth="200.0" text="Create Account">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            
+            <Hyperlink fx:id="loginLink" onAction="#handleLoginLink" text="Already have an account? Login here" />
+         </children>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+   </padding>
+</VBox>

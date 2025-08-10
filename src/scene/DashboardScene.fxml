@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardController">
+   <top>
+      <VBox spacing="15.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="20.0">
+               <children>
+                  <Label fx:id="welcomeLabel" text="Welcome to Memoria!">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button fx:id="logoutButton" mnemonicParsing="false" onAction="#handleLogout" text="Logout" />
+               </children>
+            </HBox>
+            
+            <HBox spacing="15.0">
+               <children>
+                  <Button fx:id="newEntryButton" mnemonicParsing="false" onAction="#handleNewEntry" prefWidth="120.0" text="New Entry" style="-fx-background-color: #4CAF50; -fx-text-fill: white;">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="searchButton" mnemonicParsing="false" onAction="#handleSearch" prefWidth="120.0" text="Search" style="-fx-background-color: #2196F3; -fx-text-fill: white;">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Button>
+               </children>
+            </HBox>
+            
+            <HBox spacing="20.0">
+               <children>
+                  <Label fx:id="totalEntriesLabel" text="Total Entries: 0">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+               </children>
+            </HBox>
+            
+            <Separator />
+         </children>
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="15.0" />
+         </padding>
+      </VBox>
+   </top>
+   
+   <center>
+      <HBox spacing="20.0">
+         <children>
+            <!-- Recent Entries Section -->
+            <VBox spacing="10.0" prefWidth="400.0">
+               <children>
+                  <Label fx:id="recentEntriesLabel" text="Recent Entries">
+                     <font>
+                        <Font name="System Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <ListView fx:id="recentEntriesListView" prefHeight="300.0" />
+                  <Label text="Double-click to edit" style="-fx-text-fill: gray; -fx-font-size: 12px;" />
+               </children>
+            </VBox>
+            
+            <!-- All Entries Section -->
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label text="All Entries">
+                           <font>
+                              <Font name="System Bold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label text="Sort by:" />
+                        <ComboBox fx:id="sortComboBox" />
+                     </children>
+                  </HBox>
+                  <ListView fx:id="allEntriesListView" VBox.vgrow="ALWAYS" />
+                  <Label text="Double-click to edit" style="-fx-text-fill: gray; -fx-font-size: 12px;" />
+               </children>
+            </VBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="10.0" />
+         </padding>
+      </HBox>
+   </center>
+</BorderPane>

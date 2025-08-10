@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.*?>
+<?import javafx.scene.text.*?>
+
+<VBox spacing="15.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.NewEntryController">
+   <children>
+      <!-- Replaced plain text "Header" with Label -->
+      <Label text="Header" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+      
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <children>
+            <Label text="Create New Entry">
+               <font>
+                  <Font name="System Bold" size="24.0" />
+               </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="cancelButton" mnemonicParsing="false" onAction="#handleCancel" text="Cancel" />
+         </children>
+      </HBox>
+      
+      <Separator />
+      
+      <!-- Replaced plain text "Title and Tags" with Label -->
+      <Label text="Title and Tags" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+      
+      <HBox spacing="20.0">
+         <children>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Title:" />
+                  <TextField fx:id="titleField" promptText="Enter entry title" />
+               </children>
+            </VBox>
+            
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Tags:" />
+                  <TextField fx:id="tagsField" promptText="Enter tags (comma separated)" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      
+      <!-- Replaced plain text "Rich Text Editor" with Label -->
+      <Label text="Rich Text Editor" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+      
+      <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+         <children>
+            <Label text="Content:" />
+            <HTMLEditor fx:id="contentEditor" prefHeight="300.0" VBox.vgrow="ALWAYS" />
+         </children>
+      </VBox>
+      
+      <!-- Replaced plain text "Photo Section" with Label -->
+      <Label text="Photo Section" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+      
+      <VBox spacing="10.0">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="Photo:" />
+                  <Button fx:id="addPhotoButton" mnemonicParsing="false" onAction="#handleAddPhoto" text="Add Photo" />
+                  <Button fx:id="removePhotoButton" mnemonicParsing="false" onAction="#handleRemovePhoto" text="Remove Photo" />
+               </children>
+            </HBox>
+            
+            <ImageView fx:id="photoImageView" fitHeight="200.0" fitWidth="300.0" pickOnBounds="true" preserveRatio="true" />
+         </children>
+      </VBox>
+      
+      <!-- Replaced plain text "Action Buttons" with Label -->
+      <Label text="Action Buttons" style="-fx-font-weight: bold; -fx-font-size: 16px;" />
+      
+      <HBox alignment="CENTER_LEFT" spacing="15.0">
+         <children>
+            <Button fx:id="saveButton" mnemonicParsing="false" onAction="#handleSave" prefWidth="120.0" text="Save Entry" style="-fx-background-color: #4CAF50; -fx-text-fill: white;">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="statusLabel" />
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+</VBox>
